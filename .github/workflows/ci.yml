@@ -1,0 +1,31 @@
+name: ci
+"on": [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Harness rerun is byte-identical
+        run: |
+          python3 evidence/2026-12-27-jobqueue/harness/model.py /tmp/harness.json > /tmp/harness.log
+          diff evidence/2026-12-27-jobqueue/logs/harness.json /tmp/harness.json
+          diff evidence/2026-12-27-jobqueue/logs/harness.log /tmp/harness.log
+          grep -q "passed 58/58" /tmp/harness.log
+          grep -q "183b76d0e92272f1a6157209e65cb1685ae53e26513c70bd61bf736aa3fea6a4" /tmp/harness.log
+      - name: Manifest
+        run: cd evidence/2026-12-27-jobqueue && sha256sum -c MANIFEST.sha256
+      - name: Upstream pin (via bash; upload may drop the exec bit)
+        env:
+          UPSTREAM_DIR: ${{ vars.UPSTREAM_DIR }}
+        run: bash evidence/2026-12-27-jobqueue/scripts/verify-upstream-pin.sh "${UPSTREAM_DIR:-}"
+      - name: Clean copy rerun
+        run: |
+          cp -a . /tmp/clean-copy
+          cd /tmp/clean-copy
+          python3 evidence/2026-12-27-jobqueue/harness/model.py /tmp/clone.json > /tmp/clone.log
+          diff evidence/2026-12-27-jobqueue/logs/harness.json /tmp/clone.json
+          diff evidence/2026-12-27-jobqueue/logs/harness.log /tmp/clone.log
+          cd evidence/2026-12-27-jobqueue && sha256sum -c MANIFEST.sha256
