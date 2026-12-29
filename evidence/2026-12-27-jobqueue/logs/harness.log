@@ -1,0 +1,60 @@
+PASS enum-dispatched-count actual=35 expected=35
+PASS enum-special-count actual=11 expected=11
+PASS enum-total-count actual=46 expected=46
+PASS priority-pack-lowest-dispatched actual=True expected=True
+PASS priority-admin-highest-dispatched actual=True expected=True
+PASS priority-trusted-validation-above-untrusted actual=True expected=True
+PASS priority-trusted-proposal-above-untrusted actual=True expected=True
+PASS priority-client-block-contiguous actual=[2, 3, 4, 5, 6, 7, 8] expected=[2, 3, 4, 5, 6, 7, 8]
+PASS priority-accept-above-write actual=True expected=True
+PASS table-covers-every-enum-type actual=True expected=True
+PASS table-special-limits-zero actual=True expected=True
+PASS table-dispatched-limits-positive actual=True expected=True
+PASS table-pack-limit-1 actual=1 expected=1
+PASS table-puboldledger-limit-2 actual=2 expected=2
+PASS table-ledger-req-limit-3 actual=3 expected=3
+PASS table-txn-data-limit-5 actual=5 expected=5
+PASS table-replay-req-limit-10 actual=10 expected=10
+PASS table-missing-txn-limit-1200 actual=1200 expected=1200
+PASS table-transaction-unbounded actual=2147483647 expected=2147483647
+PASS table-singleton-types actual=['jtNETOP_CLUSTER', 'jtNETOP_TIMER', 'jtPACK', 'jtSWEEP', 'jtUPDATE_PF'] expected=['jtNETOP_CLUSTER', 'jtNETOP_TIMER', 'jtPACK', 'jtSWEEP', 'jtUPDATE_PF']
+PASS order-higher-type-first actual=[('jtADMIN', 2), ('jtPACK', 1)] expected=[('jtADMIN', 2), ('jtPACK', 1)]
+PASS order-fifo-within-type actual=[('jtTRANSACTION', 1), ('jtTRANSACTION', 2), ('jtTRANSACTION', 3)] expected=[('jtTRANSACTION', 1), ('jtTRANSACTION', 2), ('jtTRANSACTION', 3)]
+PASS order-mixed-priority-then-fifo actual=[('jtACCEPT', 2), ('jtCLIENT', 1), ('jtCLIENT', 3), ('jtPACK', 4)] expected=[('jtACCEPT', 2), ('jtCLIENT', 1), ('jtCLIENT', 3), ('jtPACK', 4)]
+PASS add-first-pack-signals actual=True expected=True
+PASS add-second-pack-defers-at-limit-1 actual=False expected=False
+PASS add-deferred-count actual=1 expected=1
+PASS add-waiting-counts-both actual=2 expected=2
+PASS add-unbounded-type-always-signals actual=[True, True, True] expected=[True, True, True]
+PASS add-signals-up-to-limit-then-defers actual=[True, True, True, False, False] expected=[True, True, True, False, False]
+PASS add-deferred-accumulates actual=2 expected=2
+PASS next-highest-priority-first actual=('jtADMIN', 3) expected=('jtADMIN', 3)
+PASS next-then-pack actual=('jtPACK', 1) expected=('jtPACK', 1)
+PASS next-skips-at-limit-type actual=('jtCLIENT', 4) expected=('jtCLIENT', 4)
+PASS next-none-when-only-at-limit-remains actual=None expected=None
+PASS next-waiting-running-after actual=(1, 1) expected=(1, 1)
+PASS finish-releases-one-deferred actual=0 expected=0
+PASS finish-signals-worker actual=4 expected=4
+PASS finish-decrements-running actual=0 expected=0
+PASS next-deferred-pack-now-runnable actual=('jtPACK', 2) expected=('jtPACK', 2)
+PASS finish-no-deferred-no-signal actual=1 expected=1
+PASS count-waiting-only actual=2 expected=2
+PASS count-total-waiting-plus-running actual=1 expected=1
+PASS count-total-client actual=2 expected=2
+PASS count-ge-transaction actual=1 expected=1
+PASS count-ge-client-includes-higher actual=3 expected=3
+PASS count-ge-pack-is-all-waiting actual=4 expected=4
+PASS over-avg-above-target actual=True expected=True
+PASS over-avg-equal-target-not-over actual=False expected=False
+PASS over-peak-above-target actual=True expected=True
+PASS over-zero-targets-never-over actual=False expected=False
+PASS over-zero-avg-target-peak-arm-only actual=False expected=False
+PASS over-transaction-targets actual=True expected=True
+PASS over-pack-no-targets actual=False expected=False
+PASS loadmanager-overloaded-raises-fee actual='raiseLocalFee' expected='raiseLocalFee'
+PASS loadmanager-not-overloaded-lowers-fee actual='lowerLocalFee' expected='lowerLocalFee'
+PASS drain-all-jobs-run actual=12 expected=12
+PASS drain-queue-empty actual=(0, 0, 0, 0) expected=(0, 0, 0, 0)
+PASS drain-admin-first actual=['jtADMIN', 'jtADMIN'] expected=['jtADMIN', 'jtADMIN']
+passed 58/58
+digest_sha256 183b76d0e92272f1a6157209e65cb1685ae53e26513c70bd61bf736aa3fea6a4

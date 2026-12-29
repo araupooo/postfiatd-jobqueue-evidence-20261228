@@ -1,0 +1,357 @@
+{
+  "digest_sha256": "183b76d0e92272f1a6157209e65cb1685ae53e26513c70bd61bf736aa3fea6a4",
+  "model": "synthetic job-queue scheduling model; does not execute postfiatd",
+  "passed": 58,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "results": [
+    {
+      "actual": "35",
+      "expected": "35",
+      "name": "enum-dispatched-count",
+      "pass": true
+    },
+    {
+      "actual": "11",
+      "expected": "11",
+      "name": "enum-special-count",
+      "pass": true
+    },
+    {
+      "actual": "46",
+      "expected": "46",
+      "name": "enum-total-count",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "priority-pack-lowest-dispatched",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "priority-admin-highest-dispatched",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "priority-trusted-validation-above-untrusted",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "priority-trusted-proposal-above-untrusted",
+      "pass": true
+    },
+    {
+      "actual": "[2, 3, 4, 5, 6, 7, 8]",
+      "expected": "[2, 3, 4, 5, 6, 7, 8]",
+      "name": "priority-client-block-contiguous",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "priority-accept-above-write",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "table-covers-every-enum-type",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "table-special-limits-zero",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "table-dispatched-limits-positive",
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "expected": "1",
+      "name": "table-pack-limit-1",
+      "pass": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "name": "table-puboldledger-limit-2",
+      "pass": true
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "name": "table-ledger-req-limit-3",
+      "pass": true
+    },
+    {
+      "actual": "5",
+      "expected": "5",
+      "name": "table-txn-data-limit-5",
+      "pass": true
+    },
+    {
+      "actual": "10",
+      "expected": "10",
+      "name": "table-replay-req-limit-10",
+      "pass": true
+    },
+    {
+      "actual": "1200",
+      "expected": "1200",
+      "name": "table-missing-txn-limit-1200",
+      "pass": true
+    },
+    {
+      "actual": "2147483647",
+      "expected": "2147483647",
+      "name": "table-transaction-unbounded",
+      "pass": true
+    },
+    {
+      "actual": "['jtNETOP_CLUSTER', 'jtNETOP_TIMER', 'jtPACK', 'jtSWEEP', 'jtUPDATE_PF']",
+      "expected": "['jtNETOP_CLUSTER', 'jtNETOP_TIMER', 'jtPACK', 'jtSWEEP', 'jtUPDATE_PF']",
+      "name": "table-singleton-types",
+      "pass": true
+    },
+    {
+      "actual": "[('jtADMIN', 2), ('jtPACK', 1)]",
+      "expected": "[('jtADMIN', 2), ('jtPACK', 1)]",
+      "name": "order-higher-type-first",
+      "pass": true
+    },
+    {
+      "actual": "[('jtTRANSACTION', 1), ('jtTRANSACTION', 2), ('jtTRANSACTION', 3)]",
+      "expected": "[('jtTRANSACTION', 1), ('jtTRANSACTION', 2), ('jtTRANSACTION', 3)]",
+      "name": "order-fifo-within-type",
+      "pass": true
+    },
+    {
+      "actual": "[('jtACCEPT', 2), ('jtCLIENT', 1), ('jtCLIENT', 3), ('jtPACK', 4)]",
+      "expected": "[('jtACCEPT', 2), ('jtCLIENT', 1), ('jtCLIENT', 3), ('jtPACK', 4)]",
+      "name": "order-mixed-priority-then-fifo",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "add-first-pack-signals",
+      "pass": true
+    },
+    {
+      "actual": "False",
+      "expected": "False",
+      "name": "add-second-pack-defers-at-limit-1",
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "expected": "1",
+      "name": "add-deferred-count",
+      "pass": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "name": "add-waiting-counts-both",
+      "pass": true
+    },
+    {
+      "actual": "[True, True, True]",
+      "expected": "[True, True, True]",
+      "name": "add-unbounded-type-always-signals",
+      "pass": true
+    },
+    {
+      "actual": "[True, True, True, False, False]",
+      "expected": "[True, True, True, False, False]",
+      "name": "add-signals-up-to-limit-then-defers",
+      "pass": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "name": "add-deferred-accumulates",
+      "pass": true
+    },
+    {
+      "actual": "('jtADMIN', 3)",
+      "expected": "('jtADMIN', 3)",
+      "name": "next-highest-priority-first",
+      "pass": true
+    },
+    {
+      "actual": "('jtPACK', 1)",
+      "expected": "('jtPACK', 1)",
+      "name": "next-then-pack",
+      "pass": true
+    },
+    {
+      "actual": "('jtCLIENT', 4)",
+      "expected": "('jtCLIENT', 4)",
+      "name": "next-skips-at-limit-type",
+      "pass": true
+    },
+    {
+      "actual": "None",
+      "expected": "None",
+      "name": "next-none-when-only-at-limit-remains",
+      "pass": true
+    },
+    {
+      "actual": "(1, 1)",
+      "expected": "(1, 1)",
+      "name": "next-waiting-running-after",
+      "pass": true
+    },
+    {
+      "actual": "0",
+      "expected": "0",
+      "name": "finish-releases-one-deferred",
+      "pass": true
+    },
+    {
+      "actual": "4",
+      "expected": "4",
+      "name": "finish-signals-worker",
+      "pass": true
+    },
+    {
+      "actual": "0",
+      "expected": "0",
+      "name": "finish-decrements-running",
+      "pass": true
+    },
+    {
+      "actual": "('jtPACK', 2)",
+      "expected": "('jtPACK', 2)",
+      "name": "next-deferred-pack-now-runnable",
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "expected": "1",
+      "name": "finish-no-deferred-no-signal",
+      "pass": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "name": "count-waiting-only",
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "expected": "1",
+      "name": "count-total-waiting-plus-running",
+      "pass": true
+    },
+    {
+      "actual": "2",
+      "expected": "2",
+      "name": "count-total-client",
+      "pass": true
+    },
+    {
+      "actual": "1",
+      "expected": "1",
+      "name": "count-ge-transaction",
+      "pass": true
+    },
+    {
+      "actual": "3",
+      "expected": "3",
+      "name": "count-ge-client-includes-higher",
+      "pass": true
+    },
+    {
+      "actual": "4",
+      "expected": "4",
+      "name": "count-ge-pack-is-all-waiting",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "over-avg-above-target",
+      "pass": true
+    },
+    {
+      "actual": "False",
+      "expected": "False",
+      "name": "over-avg-equal-target-not-over",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "over-peak-above-target",
+      "pass": true
+    },
+    {
+      "actual": "False",
+      "expected": "False",
+      "name": "over-zero-targets-never-over",
+      "pass": true
+    },
+    {
+      "actual": "False",
+      "expected": "False",
+      "name": "over-zero-avg-target-peak-arm-only",
+      "pass": true
+    },
+    {
+      "actual": "True",
+      "expected": "True",
+      "name": "over-transaction-targets",
+      "pass": true
+    },
+    {
+      "actual": "False",
+      "expected": "False",
+      "name": "over-pack-no-targets",
+      "pass": true
+    },
+    {
+      "actual": "'raiseLocalFee'",
+      "expected": "'raiseLocalFee'",
+      "name": "loadmanager-overloaded-raises-fee",
+      "pass": true
+    },
+    {
+      "actual": "'lowerLocalFee'",
+      "expected": "'lowerLocalFee'",
+      "name": "loadmanager-not-overloaded-lowers-fee",
+      "pass": true
+    },
+    {
+      "actual": "12",
+      "expected": "12",
+      "name": "drain-all-jobs-run",
+      "pass": true
+    },
+    {
+      "actual": "(0, 0, 0, 0)",
+      "expected": "(0, 0, 0, 0)",
+      "name": "drain-queue-empty",
+      "pass": true
+    },
+    {
+      "actual": "['jtADMIN', 'jtADMIN']",
+      "expected": "['jtADMIN', 'jtADMIN']",
+      "name": "drain-admin-first",
+      "pass": true
+    }
+  ],
+  "total": 58
+}
