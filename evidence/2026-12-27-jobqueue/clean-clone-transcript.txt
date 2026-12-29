@@ -1,0 +1,41 @@
+Clean-copy verification, 2026-12-27
+Pack: pack-jobqueue (job queue / work scheduling)
+Pinned upstream commit: 0085a1ff885d6a446369cf73a4430f75af22be55
+
+$ cp -a /tmp/night27/pack-jobqueue /tmp/night27/clone-jobqueue
+$ diff -r /tmp/night27/pack-jobqueue /tmp/night27/clone-jobqueue
+(no output; byte-identical, exit 0)
+
+$ cd /tmp/night27/clone-jobqueue
+$ python3 evidence/2026-12-27-jobqueue/harness/model.py /tmp/clone-jobqueue.json > /tmp/clone-jobqueue.log
+(exit 0)
+$ tail -n 2 /tmp/clone-jobqueue.log
+passed 58/58
+digest_sha256 183b76d0e92272f1a6157209e65cb1685ae53e26513c70bd61bf736aa3fea6a4
+$ diff evidence/2026-12-27-jobqueue/logs/harness.json /tmp/clone-jobqueue.json
+(no output; byte-identical, exit 0)
+$ diff evidence/2026-12-27-jobqueue/logs/harness.log /tmp/clone-jobqueue.log
+(no output; byte-identical, exit 0)
+
+$ cd evidence/2026-12-27-jobqueue && sha256sum -c MANIFEST.sha256
+INDEX.md: OK
+REPORT.md: OK
+clean-clone-transcript.txt: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+scripts/verify-upstream-pin.sh: OK
+(exit 0; 7 files OK)
+
+$ cp -a /tmp/night27/clone-jobqueue/evidence/2026-12-27-jobqueue /tmp/night27/tamper-jobqueue
+$ printf 'x' >> /tmp/night27/tamper-jobqueue/REPORT.md
+$ cd /tmp/night27/tamper-jobqueue && sha256sum -c MANIFEST.sha256
+INDEX.md: OK
+REPORT.md: FAILED
+clean-clone-transcript.txt: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+scripts/verify-upstream-pin.sh: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+(exit 1, as required)
